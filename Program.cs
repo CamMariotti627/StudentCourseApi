@@ -15,7 +15,7 @@ var courses = new List<Course>
     new(2, "ART132", "World Art", 3, "Dr. Smith"),         
     new(3, "MATH180", "Algebra", 3, "Dr. Robins"),      
     new(4, "MUSC201", "Orchestra", 3, "Dr. Miller"),
-    new(5, "MATH173", "Statistics", 3, "Dr. Hawkins")
+    new(5, "MATH173", "Statistics", 2, "Dr. Hawkins")
 //  new(id, code, title, credit amt, instructor) pattern for new data
 
 };
@@ -32,7 +32,16 @@ app.MapGet("/api/courses/{id:int}", (int id) =>
     return course is null
         ? Results.NotFound()     // yes-> 404 not found
         : Results.Ok(course);    // no -> 200 OK + course as JSON
-});                              // end of route
+});       
+
+// GET /api/courses/credits/{minimum} - courses w at least x credits
+app.MapGet("/api/courses/credits/{minimum:int}", (int minimum) =>
+{
+    var matches = courses
+    .Where(c => c.Credits >= minimum)
+    .ToList();
+return Results.Ok(matches);
+});
 
 
 // GET - with Search parameter for all functions
